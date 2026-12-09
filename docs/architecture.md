@@ -42,7 +42,7 @@ Record your plan here before editing code.
 
 Record the commands you run and what each failure means.
 
-- Data-tier command: `npm run test:data --prefix octofit-tracker/backend` - passed 5/5; failures before implementation identified missing Mongoose required fields and defaults.
+- Data-tier command: `npm run test:data --prefix octofit-tracker/backend` - rerun after User, Team, Activity, and Workout changes; passed 5/5 each time. Stable fixture upserts preserve unrelated MongoDB records.
 - API command: `npm run test:api --prefix octofit-tracker/backend` - passed 4/4; failures before implementation identified placeholder `501` responses and missing leaderboard/suggestion logic.
 - Frontend command: `npm test --prefix octofit-tracker/frontend` - passed 15/15; failures before implementation identified the `Implementation pending` placeholder and missing fetch states.
 - Backend build command: `npm run build --prefix octofit-tracker/backend` - passed; Express and Mongoose TypeScript compile without errors.
