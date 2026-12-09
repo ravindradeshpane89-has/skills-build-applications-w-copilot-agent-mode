@@ -30,20 +30,20 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Record your plan here before editing code.
 
-- Presentation tier decision:
-- Logic tier decision:
-- Data tier decision:
-- Activity tracking approach:
-- Team management approach:
-- Leaderboard approach:
-- Workout suggestions approach:
+- Presentation tier decision: React 19 components consume `/api` through the shared client and render loading, empty, success, and accessible error states.
+- Logic tier decision: Express routes stay thin; explicit service functions perform validation, ID checks, aggregation, and workout ranking.
+- Data tier decision: Mongoose schemas require each capability's core fields, default team members to an empty array, and preserve seeded records with upserts.
+- Activity tracking approach: Validate ObjectIds and references before creation; set `points` from minutes and stamp `occurredAt` at creation.
+- Team management approach: Require names and mascots, accept member ObjectIds, and keep team membership synchronized in the service.
+- Leaderboard approach: Sum activity points per team, sort descending, and assign 1-based ranks.
+- Workout suggestions approach: Match the user's recent activity type or fitness goal to a workout focus, then return matching workouts first with an explanation.
 
 ## Test plan
 
 Record the commands you run and what each failure means.
 
-- Data-tier command: `npm run test:data --prefix octofit-tracker/backend`
-- API command: `npm run test:api --prefix octofit-tracker/backend`
-- Frontend command: `npm test --prefix octofit-tracker/frontend`
-- Backend build command: `npm run build --prefix octofit-tracker/backend`
-- Frontend build command: `npm run build --prefix octofit-tracker/frontend`
+- Data-tier command: `npm run test:data --prefix octofit-tracker/backend` - passed 5/5; failures before implementation identified missing Mongoose required fields and defaults.
+- API command: `npm run test:api --prefix octofit-tracker/backend` - passed 4/4; failures before implementation identified placeholder `501` responses and missing leaderboard/suggestion logic.
+- Frontend command: `npm test --prefix octofit-tracker/frontend` - passed 15/15; failures before implementation identified the `Implementation pending` placeholder and missing fetch states.
+- Backend build command: `npm run build --prefix octofit-tracker/backend` - passed; Express and Mongoose TypeScript compile without errors.
+- Frontend build command: `npm run build --prefix octofit-tracker/frontend` - passed; React components and Vite production compilation succeed.
