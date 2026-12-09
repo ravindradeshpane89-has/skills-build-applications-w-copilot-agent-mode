@@ -18,6 +18,10 @@ export async function createActivity(input: unknown) {
     || typeof body.type !== 'string'
     || typeof body.minutes !== 'number'
   ) throw httpError(400, 'Valid userId, teamId, type, and minutes are required');
+  if (body.type.trim().length === 0) throw httpError(400, 'Activity type is required');
+  if (!Number.isInteger(body.minutes) || body.minutes < 1) {
+    throw httpError(400, 'Activity minutes must be a positive integer');
+  }
   if (!mongoose.isValidObjectId(body.userId) || !mongoose.isValidObjectId(body.teamId)) {
     throw httpError(400, 'Invalid user or team ID');
   }
@@ -33,7 +37,7 @@ export async function createActivity(input: unknown) {
   return Activity.create({
     user: user._id,
     team: team._id,
-    type: body.type,
+    type: body.type.trim(),
     minutes: body.minutes,
     points,
     occurredAt: new Date(),
